@@ -77,6 +77,9 @@ button:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
 .cap{right:52px;top:58px}
 .cap{display:block;width:120px;height:66px;border:0;box-shadow:none;border-radius:0;right:34px;top:66px;color:#1c2438;opacity:.7;transform:rotate(-12deg);pointer-events:none}
 .cap svg{width:100%;height:100%}
+/* tinggi kartu mengikuti sisi yang tampil */
+.sisi{align-self:start;transition:height .8s}
+#kartu{transition:transform .8s,height .8s}
 </style>
 </head>
 <body>
@@ -112,10 +115,36 @@ button:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
 
 <script>
 const $=id=>document.getElementById(id);
+const depan=document.querySelector('.depan'),belakang=document.querySelector('.belakang');
+let hF=0,hB=0;
+function pasang(balik){
+  const h=(balik?hB:hF)+'px';
+  [$('kartu'),depan,belakang].forEach(e=>e.style.height=h);
+}
+function ukur(){
+  [$('kartu'),depan,belakang].forEach(e=>e.style.height='');
+  hF=depan.offsetHeight;hB=belakang.offsetHeight;
+  pasang($('kartu').classList.contains('balik'));
+}
+addEventListener('resize',()=>{if(document.body.classList.contains('terbuka'))ukur()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(document.body.classList.contains('terbuka'))ukur()});
+
 $('pintu').onclick=()=>{$('bis').classList.add('buka');$('amplop').disabled=false;$('petunjuk').textContent='There’s a letter! Tap to take it.'};
-$('amplop').onclick=()=>document.body.classList.add('terbuka');
-$('kartu').onclick=()=>{const b=$('kartu').classList.toggle('balik');document.querySelector('.depan').setAttribute('aria-hidden',b);document.querySelector('.belakang').setAttribute('aria-hidden',!b);$('kartu').setAttribute('aria-label',b?document.querySelector('.belakang').innerText:'Flip the postcard')};
-$('tutup').onclick=()=>{document.body.classList.remove('terbuka');$('kartu').classList.remove('balik');$('bis').classList.remove('buka');$('amplop').disabled=true;$('petunjuk').textContent='Open the mailbox door.'};
+$('amplop').onclick=()=>{document.body.classList.add('terbuka');ukur()};
+$('kartu').onclick=()=>{
+  const b=$('kartu').classList.toggle('balik');
+  depan.setAttribute('aria-hidden',b);
+  belakang.setAttribute('aria-hidden',!b);
+  $('kartu').setAttribute('aria-label',b?belakang.innerText:'Flip the postcard');
+  pasang(b);
+};
+$('tutup').onclick=()=>{
+  document.body.classList.remove('terbuka');
+  $('kartu').classList.remove('balik');
+  $('bis').classList.remove('buka');
+  $('amplop').disabled=true;
+  $('petunjuk').textContent='Open the mailbox door.';
+};
 </script>
 </body>
 </html>
