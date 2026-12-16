@@ -6,9 +6,6 @@
 <title>You’ve got mail, Massell</title>
 <meta name="claude:search" content="An interactive postcard page in English. Open the mailbox door, take the envelope, then flip the postcard to read the message.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-/* tinggi kartu ikut sisi depan sampai dibalik, tanpa jeda */
-#kartu{position:relative;transition:transform .35s ease-out;touch-action:manipulation}
-#kartu:not(.balik) .belakang{position:absolute;inset:0;overflow:hidden}
 <style>
 :root{box-sizing:border-box;--langit:#cfe3e8;--tinta:#1f2f4a;--bis:#e2582b;--tua:#a93a18;--kertas:#fffaf0;--daun:#4f7d5c;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--langit:#17243b;--tinta:#e9eef7}}
@@ -104,6 +101,9 @@ body{padding-top:18px;padding-bottom:110px}
 .tutup{margin-top:10px}
 .cap{display:none}
 .stempel{position:absolute;right:26px;top:22px;z-index:2;width:80px;height:80px;margin:0;pointer-events:none}
+/* tinggi kartu ikut sisi depan sampai dibalik, tanpa jeda */
+#kartu{position:relative;transition:transform .35s ease-out;touch-action:manipulation}
+#kartu:not(.balik) .belakang{position:absolute;inset:0;overflow:hidden}
 </style>
 </head>
 <body>
